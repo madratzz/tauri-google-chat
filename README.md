@@ -7,7 +7,13 @@ The app opens `https://chat.google.com/` in a native desktop webview.
 ## Features
 
 - **Tray and background mode** — closing the window hides it to the system tray; click the tray icon to toggle it, or use the tray menu to quit. If no tray is available (some Linux desktops), closing quits as before.
-- **Unread badge and notifications** — the unread count from the page title drives the dock/taskbar badge and tray tooltip, and a native notification is shown when it rises while the window is unfocused.
+- **Unread badge** — the unread count from the page title drives the dock/taskbar badge and tray tooltip.
+- **Message notifications** — each new message shows a desktop notification with its sender and text. On Linux, clicking it brings the window back and opens that conversation.
+- **Camera and microphone** — huddles and voice/video messages can use the camera and mic (granted to `chat.google.com` only). macOS asks once through its own system prompt.
+- **Spell checking (Linux)** — misspelled words are underlined and right-click offers corrections. Preferences → Spelling turns it off or picks installed dictionaries; by default it uses your system language plus US English. Install dictionaries with your package manager, e.g. `hunspell-en_us`.
+- **Start how you like** — Preferences → Launch at Login (starts hidden in the tray) and Start Hidden in Tray.
+- **Sign out and reset** — File → Sign Out ends the Google session in the app only. Help → Reset App Data signs you out, resets every preference and restarts; Help → Show Logs opens the log folder.
+- **Shortcuts** — `Ctrl/Cmd+F` searches Chat, `Alt+Home` (`Cmd+Shift+H` on macOS) returns to Chat, `Alt+←/→` (`Cmd+[`/`]`) go back and forward.
 - **Link handling** — Google hosts (`*.google.com`, `*.googleusercontent.com`, sign-in hosts) stay in the app; new-window Google links open in the in-window peek overlay (Esc closes, *Pop Out* opens a separate window). All other links open in your default browser.
 - **Remembers your window** — size, position, monitor and maximized state are restored on launch. Minimum size is 600×400 so the app works in split-screen and on small laptops.
 - **Zoom** — View → Zoom In / Zoom Out / Actual Size (`Ctrl/Cmd` + `=`, `-`, `0`), persisted between launches.
@@ -140,6 +146,10 @@ The repository `PKGBUILD` builds from source and is for local use; the one attac
 ## Notes
 
 Google Chat authentication happens inside the Tauri webview. If Google blocks sign-in because it does not trust the embedded browser on your platform, use Google Chat in your system browser instead.
+
+## Licence and Credits
+
+GPL-3.0-only; see [LICENSE](LICENSE). Notifications, camera/mic, spell checking, launch at login and Reset App Data are adapted from [ankurk91/google-chat-tauri](https://github.com/ankurk91/google-chat-tauri) by Ankur Kumar (GPL-3.0-only).
 
 ## Icon Attribution
 

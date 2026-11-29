@@ -3,6 +3,7 @@ name = "google-chat-desktop"
 version = "1.4.29915434"
 description = "A Tauri desktop wrapper for Google Chat"
 authors = ["madratzz"]
+license = "GPL-3.0-only"
 edition = "2021"
 rust-version = "1.80"
 
@@ -20,6 +21,20 @@ tauri-plugin-notification = "2"
 tauri-plugin-opener = "2"
 tauri-plugin-single-instance = "2"
 tauri-plugin-window-state = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-log = "2"
+log = "0.4"
+dirs = "6"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Per-message notifications with a click callback (the plugin has none).
+notify-rust = "4"
+# Must be the version wry resolves: Tauri hands out its WebKitWebView typed
+# with this crate (spellcheck).
+webkit2gtk = "2.0"
+# Opens Enchant to list installed spelling dictionaries.
+libloading = "0.8"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2 = "0.6"

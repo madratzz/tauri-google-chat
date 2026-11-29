@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+Feature work ported from [ankurk91/google-chat-tauri](https://github.com/ankurk91/google-chat-tauri) (GPL-3.0-only). Not yet versioned; assign `X.Y.Z` at release (`Y` bump: backward-compatible features; licence change noted below).
+
+- Licence: the project is now GPL-3.0-only (`LICENSE`), as required by the adapted code.
+- New: a desktop notification for each message (sender and text) instead of one "N unread" notice. On Linux, clicking it raises the window and opens the conversation.
+- New: camera and microphone work in Chat on Linux (huddles, voice and video messages); granted to `chat.google.com` only.
+- New (Linux): spell checking in the message box, with Preferences → Spelling to pick installed dictionaries.
+- New: Preferences → Launch at Login (starts hidden in the tray) and Start Hidden in Tray.
+- New: File → Sign Out (macOS: app menu), Help → Show Logs and Help → Reset App Data (signs out, resets preferences, restarts).
+- New: Edit → Search Chat (Ctrl/Cmd+F) and View → Go to Chat (Alt+Home / Cmd+Shift+H).
+- Internal: `lib.rs` split into `src-tauri/src/features/*`; injected scripts moved to `src-tauri/src/inject/*.js`; logging via `tauri-plugin-log`.
+
 ## 1.4.29915434 — 2026-11-17T14:34:00Z
 
 Patch release. UTC-minute identifier `29915434`; Windows MSI version `1.4.456.31018`. Fixes only.

@@ -1,0 +1,12 @@
+pub mod appearance;
+pub mod autostart;
+pub mod downloads;
+pub mod media;
+pub mod menu;
+pub mod notifications;
+pub mod peek;
+pub mod reset;
+#[cfg(target_os = "linux")]
+pub mod spellcheck;
+pub mod tray;
+pub mod unread;

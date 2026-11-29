@@ -4,6 +4,10 @@ Last updated: 2026-11-09
 
 ## Current Session
 
+### 2026-11-29T03:50:00Z — claude/feature-port-ankurk91-features
+
+Ported features from ankurk91/google-chat-tauri (GPL-3.0-only) after a Fable-reviewed plan; repo relicensed GPL-3.0-only at the user's request. Split `lib.rs` into `src-tauri/src/features/*` and `inject/*.js`. Added per-message notifications (`window.Notification` shim → `show_notification` command, allowed only for `https://chat.google.com/*` via `capabilities/remote-chat.json` + `permissions/chat-ipc.toml`; Linux uses notify-rust with click-to-open), camera/mic permission handler, Linux spellcheck (webkit2gtk 2.0.2, same as wry; Enchant via libloading), autostart (`--hidden`) + Start Hidden, Sign Out, Reset App Data (marker + wipe before webview), Show Logs (`tauri-plugin-log`), Ctrl+F search, Go to Chat. Main window is now built hidden and shown at the end of setup. Branched from `main` because `development` was 6 commits behind. Verified: `cargo clippy -D warnings`, `cargo test` (24 pass), release build launches on Linux/Hyprland and handles the signed-out redirect; spellcheck warns cleanly with no dictionary installed. Not verified: signed-in notification click-through, huddle mic, Reset/autostart end-to-end, macOS/Windows builds. Skipped the plan's conditional items: Firefox UA trial and startup-connectivity probe.
+
 ### 2026-11-17T14:34:00Z — claude/lucid-hawking-lcm0x0
 
 Release 1.4.29915434 (MSI `1.4.456.31018`). Bar icon PNGs had the white/black bar painted over the front bubble. Re-rendered from the SVG via headless Chromium (867px glyph centred on 1024px, matching `google-chat-color.png`), changing only the first `rect` fill.

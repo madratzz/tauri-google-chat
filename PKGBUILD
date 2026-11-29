@@ -5,8 +5,10 @@ pkgrel=1
 pkgdesc='A Tauri desktop wrapper for Google Chat'
 arch=('x86_64')
 url='https://github.com/madratzz/tauri-google-chat'
-license=('MIT')
+license=('GPL-3.0-only')
 depends=('webkit2gtk-4.1' 'libayatana-appindicator')
+optdepends=('hunspell-en_us: English spell checking'
+            'hunspell: spell checking in other languages (install the matching dictionary)')
 makedepends=('rust' 'cargo' 'nodejs' 'npm' 'base-devel')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
 sha256sums=('SKIP')
