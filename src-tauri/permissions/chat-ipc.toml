@@ -1,0 +1,6 @@
+# Commands the remote Google Chat page may call. Keep minimal: anything here
+# is callable by a page we do not control.
+[[permission]]
+identifier = "allow-show-notification"
+description = "Lets Google Chat show a desktop notification."
+commands.allow = ["show_notification"]
